@@ -1,0 +1,26 @@
+import { useMemo, useState } from 'react';
+import { chooseReviewPack, planReviewBatches, rankReviewScenes, reviewCoverage } from '../../domain/reviewRetrieval';
+import type { AuthorWorkspace, ReviewMode } from '../../domain/workspace';
+import type { ProjectState } from '../../domain/types';
+export function ReviewContextTools({state,workspace,focusId,mode,selected,query,onSelect}:{state:ProjectState;workspace:AuthorWorkspace;focusId:string|null;mode:ReviewMode;selected:string[];query:string;onSelect:(ids:string[])=>void}){
+  const [search,setSearch]=useState(''),[message,setMessage]=useState('');
+  const ranked=useMemo(()=>rankReviewScenes(state,workspace,focusId,search||query,mode),[state,workspace,focusId,search,query,mode]);
+  const plan=useMemo(()=>planReviewBatches(state),[state]);const coverage=reviewCoverage(state,workspace,mode);
+  const title=(sid:string)=>{const scene=state.scenes.find(s=>s.scene_id===sid);return `${state.chapters.find(c=>c.chapter_id===scene?.chapter_id)?.title??''} / ${scene?.title??sid}`;};
+  return <details className="context-tools"><summary>Find relevant passages and plan a large-book review</summary>
+    <p className="coverage-status">Full-text coverage for this review mode: <strong>{coverage.current}/{coverage.total}</strong> currently saved scenes in completed retained runs. {coverage.changed} changed or reordered since review; {coverage.unread} not read in full. A scene mentioned only in an overview is not counted as reviewed. Coverage is not a quality or correctness score.</p>
+    <label>Search manuscript context locally<input value={search} maxLength={1000} placeholder="A person, promise, question, place or earlier clue" onChange={e=>setSearch(e.target.value)}/></label>
+    <p className="muted">Ranking combines local saved text and notes, shared extracted identities, kept threads, recorded connections and nearby scenes. It is candidate retrieval, not a claim of narrative causality. Nothing is transmitted here.</p>
+    <button onClick={()=>{const pack=chooseReviewPack(ranked,selected);onSelect(pack.sceneIds);setMessage(`${pack.sceneIds.length} scenes selected within the full-text budget. ${pack.omitted.length} candidates, including any oversized pins, were omitted. Review the final selection before authorizing.`);}}>Build a context pack (keep fitting checked scenes first)</button>
+    {message&&<p role="status">{message}</p>}
+    <div className="context-candidates">{ranked.filter(r=>r.score>0).slice(0,20).map(r=><article key={r.scene_id}><strong>{title(r.scene_id)}</strong><p>{r.reasons.join(' · ')}</p><small>{r.characters.toLocaleString()} characters</small><button disabled={!selected.includes(r.scene_id)&&selected.length>=12} onClick={()=>onSelect(selected.includes(r.scene_id)?selected.filter(id=>id!==r.scene_id):[...selected,r.scene_id])}>{selected.includes(r.scene_id)?'Remove from scope':'Add to scope'}</button></article>)}</div>
+    <h4>Review the book in parts</h4><p>{plan.batches.length} parts in reading order, each overlapping the next by a scene where it fits. Start each review separately. Reviewing in parts can miss connections that span the whole book.</p>
+    <div className="button-row">{plan.batches.map((b,i)=><button key={i} onClick={()=>{onSelect(b.sceneIds);setMessage(`Batch ${i+1} loaded: ${b.sceneIds.map(title).join('; ')}. ${b.overlapId?'One boundary scene overlaps the preceding batch.':''}`);}}>Load batch {i+1} ({b.sceneIds.length} scenes)</button>)}</div>
+    {!!plan.oversized.length&&<p role="alert">These individual scenes exceed the 80,000-unit budget and are not included: {plan.oversized.map(title).join('; ')}. Split them deliberately or review a smaller scene; they are not silently truncated.</p>}
+  </details>;
+}
+export function ReviewHistory({state,workspace,onSelect}:{state:ProjectState;workspace:AuthorWorkspace;onSelect:(mode:ReviewMode,ids:string[],instruction:string)=>void}){
+  return <details><summary>Review-run history ({workspace.review_runs.length}/100 retained)</summary><p>Each run records the saved full-text scope, outcome and assessment. Historical assessments are not presented as current after their sources change. Settled editorial decisions remain separately preserved.</p>
+    {[...workspace.review_runs].reverse().map(run=>{const changed=run.structure_revision!==state.project.structure_revision||run.sources.some(ref=>!state.scenes.some(s=>!s.deleted&&s.scene_id===ref.scene_id&&s.revision===ref.revision&&s.content_hash===ref.content_hash));return <article className="finding-card" key={run.id}><h4>{run.mode.replaceAll('_',' ')} · {run.outcome}</h4><p>{new Date(run.created_at).toLocaleString()} · {run.provider}{changed?' · historical scope changed':''}</p><p>{run.instruction}</p><details><summary>Recorded assessment</summary><p style={{whiteSpace:'pre-wrap'}}>{run.assessment}</p></details><p>{run.sources.map(s=>`${state.scenes.find(x=>x.scene_id===s.scene_id)?.title??s.scene_id} (r${s.revision})`).join('; ')}</p><button onClick={()=>onSelect(run.mode,run.sources.filter(r=>state.scenes.some(s=>s.scene_id===r.scene_id&&!s.deleted)).map(r=>r.scene_id),run.instruction)}>Load this scope for a fresh review</button></article>;})}
+  </details>;
+}

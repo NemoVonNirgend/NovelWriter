@@ -1,0 +1,7 @@
+{
+  "name": "novel-editor-local-grammar-assets",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": { "harper.js": "2.13.0" }
+}

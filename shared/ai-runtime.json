@@ -1,0 +1,12 @@
+{
+  "request_timeout_ms": 600000,
+  "read_timeout_ms": 120000,
+  "frontend_grace_ms": 30000,
+  "conversation_rounds": 32,
+  "chapter_tool_calls": 64,
+  "web_searches": 8,
+  "search_queries": 32,
+  "conversation_source_units": 80000,
+  "conversation_transmitted_units": 2560000,
+  "conversation_stalled_rounds": 4
+}

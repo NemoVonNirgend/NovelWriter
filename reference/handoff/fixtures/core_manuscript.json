@@ -1,0 +1,195 @@
+{
+  "fixture_version": "1.0",
+  "notice": "Original fictional test material created for this handoff. Not a user manuscript or a quotation from an existing work.",
+  "project_id": "project-fixture",
+  "structure_revision": 1,
+  "author_goal": "An emotionally earned reconciliation without making either brother a simple moral mouthpiece.",
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "title": "Chapter 1",
+      "order_key": 1024
+    },
+    {
+      "id": "chapter-10",
+      "title": "Chapter 10",
+      "order_key": 2048
+    },
+    {
+      "id": "chapter-14",
+      "title": "Chapter 14",
+      "order_key": 3072
+    },
+    {
+      "id": "chapter-18",
+      "title": "Chapter 18",
+      "order_key": 4096
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-arrival",
+      "chapter_id": "chapter-01",
+      "title": "Arrival",
+      "order_key": 1024,
+      "revision": 1,
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-arrival-p1"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Elias studied his reflection in the dark window. His grey eyes looked almost silver in the rain."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-arrival-p2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "He folded the letter from Tomas without opening it. He had not spoken to his brother since the trial."
+              }
+            ]
+          }
+        ]
+      },
+      "plain_text": "Elias studied his reflection in the dark window. His grey eyes looked almost silver in the rain.\n\nHe folded the letter from Tomas without opening it. He had not spoken to his brother since the trial.",
+      "content_hash": "0530edf03a8c564bb8fc8908504b7a41435eeb880c4d855b71ee001b661e1419"
+    },
+    {
+      "id": "scene-chapel",
+      "chapter_id": "chapter-10",
+      "title": "The Old Chapel",
+      "order_key": 1024,
+      "revision": 1,
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-chapel-p1"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The chapel ledger lay open beneath Elias's hand. Beside the payment for his escape was a name: Tomas."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-chapel-p2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "His brother had paid the ferryman three nights before the trial. The receipt bore the ferryman's seal."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-chapel-p3"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "\"That does not make us even,\" Elias said. He shut the ledger before Mara could answer."
+              }
+            ]
+          }
+        ]
+      },
+      "plain_text": "The chapel ledger lay open beneath Elias's hand. Beside the payment for his escape was a name: Tomas.\n\nHis brother had paid the ferryman three nights before the trial. The receipt bore the ferryman's seal.\n\n\"That does not make us even,\" Elias said. He shut the ledger before Mara could answer.",
+      "content_hash": "9dba4ac9ea377c46824e3db5278bf5f5cf1edd9c26baa5cf52fe6aa40d8458d3"
+    },
+    {
+      "id": "scene-crossing",
+      "chapter_id": "chapter-14",
+      "title": "The Crossing",
+      "order_key": 1024,
+      "revision": 1,
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-crossing-p1"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "When the first arrow struck, Tomas lifted the broken gate and Elias ducked beneath it. Neither had needed to ask."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-crossing-p2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Across the river, Elias took his pack from his brother and walked ahead without a word."
+              }
+            ]
+          }
+        ]
+      },
+      "plain_text": "When the first arrow struck, Tomas lifted the broken gate and Elias ducked beneath it. Neither had needed to ask.\n\nAcross the river, Elias took his pack from his brother and walked ahead without a word.",
+      "content_hash": "3863656129fbc2a197c1e19048bf2796977c017f18d6c37860670bab934a5f52"
+    },
+    {
+      "id": "scene-reunion",
+      "chapter_id": "chapter-18",
+      "title": "Reunion",
+      "order_key": 1024,
+      "revision": 1,
+      "content": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-reunion-p1"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Tomas waited beside the cold hearth. \"Can you forgive me?\""
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "id": "scene-reunion-p2"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Elias crossed the room and embraced him. \"All of it,\" he said. \"It is over.\""
+              }
+            ]
+          }
+        ]
+      },
+      "plain_text": "Tomas waited beside the cold hearth. \"Can you forgive me?\"\n\nElias crossed the room and embraced him. \"All of it,\" he said. \"It is over.\"",
+      "content_hash": "8f140dee657f697296448b8c2ffbd5c4c85b3d13ce0365a16159e64d72a254d3"
+    }
+  ]
+}

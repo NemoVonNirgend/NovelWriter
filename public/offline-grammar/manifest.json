@@ -1,0 +1,63 @@
+{
+  "status": "ready",
+  "version": "2.13.0",
+  "protocol": 1,
+  "worker": "grammar-worker.mjs",
+  "npm_integrity": "sha512-kUj+WLx8NSEVxQMoRqoBHGAPECAkATS9eCyYfQHWp1rEcOxtDkSKgjV+N0VHPd5xYKIF6cufJ7+evwaHfRF3WA==",
+  "lock_sha256": "d6b5d36f4be277555dc066834fc91ba58ec40815735bed933195805131f52cb3",
+  "assets": [
+    {
+      "path": "engine/BinaryModule-S5UABkWQ.js",
+      "bytes": 97247,
+      "sha256": "289295aebe0757eec195c3e2a2007b8faa2fd4678be4574380cf4489d833bc6c"
+    },
+    {
+      "path": "engine/binary.js",
+      "bytes": 236,
+      "sha256": "7c8080342a87b2ce71f971d403854650ed56f1d9e39d2bfacabe48a7c090c43c"
+    },
+    {
+      "path": "engine/harper_wasm_bg.wasm",
+      "bytes": 20252229,
+      "sha256": "e2d2998448e29acbf80cc2da768198a4ead4bf0dd838feb16f09373b5fca1e16"
+    },
+    {
+      "path": "engine/harper_wasm_slim_bg.wasm",
+      "bytes": 19953168,
+      "sha256": "c82d8d7b2643085baba410d12e61a62abfdc694afa8eb896030f99933dd58cbb"
+    },
+    {
+      "path": "engine/index.js",
+      "bytes": 152598,
+      "sha256": "889c87eaeec733f9508f619f72537839a53ec7c999132583552c5d3046af360f"
+    },
+    {
+      "path": "grammar-worker.mjs",
+      "bytes": 3066,
+      "sha256": "a4e607aeaa5fccd7e227f9927ada967b47f600e3f7cf2501413b658a3c590b66"
+    },
+    {
+      "path": "licenses/node_modules_fflate/LICENSE",
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    },
+    {
+      "path": "licenses/node_modules_harper.js/LICENSE",
+      "bytes": 11345,
+      "sha256": "fbc8f1bffe04ab962340fabb1324d57d8b875070f67759d606516144ee53ac19"
+    }
+  ],
+  "notices": [
+    {
+      "package": "node_modules/fflate",
+      "version": "0.8.3",
+      "path": "licenses/node_modules_fflate/LICENSE"
+    },
+    {
+      "package": "node_modules/harper.js",
+      "version": "2.13.0",
+      "path": "licenses/node_modules_harper.js/LICENSE"
+    }
+  ],
+  "verification": "assets staged; actual worker and corpus evaluation still required"
+}

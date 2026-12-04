@@ -1,0 +1,33 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+*.local
+*.novelproj
+*.novelproj-wal
+*.novelproj-shm
+*.bak
+*.pre-migration.bak
+exports/
+backups/
+.env
+
+# Never commit alternate environment/credential files.
+.env.*
+!.env.example
+*.pem
+
+# Local verification and candidate builds; never upload user manuscripts.
+release-output/
+__pycache__/
+*.pyc
+
+# Isolated, pinned grammar install and atomic asset staging
+tooling/harper/node_modules/
+tooling/harper/.prepare.lock
+public/.grammar-stage-*/
+public/.grammar-old-*/
