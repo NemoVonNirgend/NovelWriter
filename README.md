@@ -8,6 +8,7 @@ A desktop app for writing novels, with an optional AI assistant that discusses y
 | --- | --- |
 | macOS · Apple Silicon | [Mac app ZIP](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-macOS-arm64.zip) |
 | Windows x64 | [Installer](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-windows-x64-setup.exe) · [Standalone EXE](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-windows-x64-portable.exe) |
+| Linux x64 | [AppImage](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-linux-x64.AppImage) · [Debian package](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-linux-x64.deb) |
 
 The downloads are named **Novel Editor**. [Release notes and install details](https://github.com/NemoVonNirgend/NovelWriter/releases/latest)
 
