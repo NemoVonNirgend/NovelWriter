@@ -4,6 +4,8 @@ A desktop app for writing novels, with an optional AI assistant that discusses y
 
 ## Download
 
+**Linux support added (December 4, 2026):** NovelWriter v0.1.0 now lists Linux x64 downloads alongside macOS and Windows, with AppImage and Debian (.deb) packages for Linux users.
+
 | Platform | Download |
 | --- | --- |
 | macOS · Apple Silicon | [Mac app ZIP](https://github.com/NemoVonNirgend/NovelWriter/releases/download/v0.1.0/Novel-Editor-0.1.0-macOS-arm64.zip) |
