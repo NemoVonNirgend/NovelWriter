@@ -1,0 +1,77 @@
+name: Build NovelWriter for Linux
+on:
+  push:
+    branches: [build/linux-v0.1.0]
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x64:
+    name: Package and launch on Ubuntu 22.04 x64
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - name: Install Linux build and launch dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends             build-essential libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev             librsvg2-dev libxdo-dev libfuse2 patchelf squashfs-tools             dbus-x11 file xauth xdotool xdg-utils xvfb
+      - name: Prepare Rust
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+      - name: Build the Debian package and AppImage
+        run: |
+          npm ci
+          npm run tauri build -- --ci -- --locked
+      - name: Collect both packages
+        shell: bash
+        run: |
+          shopt -s nullglob
+          deb=(src-tauri/target/release/bundle/deb/*.deb)
+          appimage=(src-tauri/target/release/bundle/appimage/*.AppImage)
+          test "${#deb[@]}" -eq 1
+          test "${#appimage[@]}" -eq 1
+          test "$(dpkg-deb -f "${deb[0]}" Architecture)" = amd64
+          test "$(dpkg-deb -f "${deb[0]}" Version)" = 0.1.0
+          mkdir -p linux-downloads
+          install -m 644 "${deb[0]}" linux-downloads/Novel-Editor-0.1.0-linux-x64.deb
+          install -m 755 "${appimage[0]}" linux-downloads/Novel-Editor-0.1.0-linux-x64.AppImage
+          file linux-downloads/*
+      - name: Open the desktop window from both packages
+        shell: bash
+        env:
+          WEBKIT_DISABLE_COMPOSITING_MODE: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get install -y "$PWD/linux-downloads/Novel-Editor-0.1.0-linux-x64.deb"
+          smoke_launch() {
+            local profile
+            profile="$(mktemp -d)"
+            XDG_CONFIG_HOME="$profile/config" XDG_DATA_HOME="$profile/data" XDG_CACHE_HOME="$profile/cache"               dbus-run-session -- xvfb-run -a bash -euc '
+                "$1" > "$2" 2>&1 &
+                app_pid=$!
+                trap "kill $app_pid 2>/dev/null || true" EXIT
+                if ! timeout 40s xdotool search --sync --onlyvisible --name "^Novel Editor$"; then
+                  cat "$2"
+                  exit 1
+                fi
+              ' bash "$1" "$profile/app.log"
+          }
+          smoke_launch /usr/bin/novel-editor
+          smoke_launch "$PWD/linux-downloads/Novel-Editor-0.1.0-linux-x64.AppImage"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: novelwriter-linux-x64
+          path: linux-downloads/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
